@@ -1,7 +1,7 @@
-import { MinimalPortfolio } from "@/components/portfolio/MinimalPortfolio";
+import { QuantumPortfolio } from "@/components/portfolio/QuantumPortfolio";
 
 const Index = () => {
-  return <MinimalPortfolio />;
+  return <QuantumPortfolio />;
 };
 
 export default Index;
