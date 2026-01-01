@@ -290,104 +290,136 @@ export function QuantumPortfolio() {
           />
         </div>
 
-        <div className="relative z-10 max-w-6xl mx-auto text-center">
-          {/* Status */}
-          <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full border border-border bg-secondary/30 backdrop-blur-sm"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
-            </span>
-            <span className="text-sm text-muted-foreground">Available for opportunities</span>
-          </motion.div>
-
-          {/* Main heading */}
-          <h1 className="text-display-xl font-display text-foreground mb-6">
-            <span className="block overflow-hidden">
-              <motion.span
-                className="block"
-                initial={{ y: "100%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              >
-                Venkatesh
-              </motion.span>
-            </span>
-            <span className="block overflow-hidden">
-              <motion.span
-                className="block text-gradient-gold"
-                initial={{ y: "100%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              >
-                Choppa
-              </motion.span>
-            </span>
-          </h1>
-
-          {/* Subtitle */}
-          <motion.p
-            className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto mb-12"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            Frontend Developer crafting intuitive interfaces with{" "}
-            <span className="text-foreground">clean code</span> and{" "}
-            <span className="text-foreground">pixel-perfect</span> attention to detail.
-          </motion.p>
-
-          {/* CTA */}
-          <motion.div
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-          >
-            <a
-              href="#work"
-              className="group flex items-center gap-2 px-8 py-4 bg-foreground text-background font-medium rounded-full hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+        <div className="relative z-10 max-w-6xl mx-auto">
+          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+            {/* Profile Photo */}
+            <motion.div
+              className="relative flex-shrink-0"
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
-              View My Work
-              <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" size={18} />
-            </a>
-            <a
-              href="mailto:venkateshchop14@gmail.com"
-              className="flex items-center gap-2 px-8 py-4 border border-border text-foreground font-medium rounded-full hover:border-primary hover:text-primary transition-colors"
-            >
-              <Mail size={18} />
-              Get in Touch
-            </a>
-          </motion.div>
+              <div className="relative w-48 h-48 md:w-64 md:h-64 lg:w-72 lg:h-72">
+                {/* Glow effect behind image */}
+                <div className="absolute inset-0 rounded-full bg-primary/20 blur-2xl" />
+                {/* Border ring */}
+                <div className="absolute inset-0 rounded-full border-2 border-primary/30" />
+                {/* Image */}
+                <img
+                  src="/assets/venkatesh-profile.png"
+                  alt="Venkatesh Choppa"
+                  className="relative w-full h-full object-cover rounded-full border-4 border-background shadow-2xl"
+                />
+                {/* Decorative ring */}
+                <motion.div
+                  className="absolute -inset-3 rounded-full border border-primary/20"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                />
+              </div>
+            </motion.div>
 
-          {/* Social links */}
-          <motion.div
-            className="flex items-center justify-center gap-4 mt-12"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 1 }}
-          >
-            {[
-              { icon: Github, href: "https://github.com/Budget-dev", label: "GitHub" },
-              { icon: Linkedin, href: "https://www.linkedin.com/in/venkatesh-choppa-08a632311/", label: "LinkedIn" },
-              { icon: Mail, href: "mailto:venkateshchop14@gmail.com", label: "Email" },
-            ].map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target={social.href.startsWith("http") ? "_blank" : undefined}
-                rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="p-3 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-full transition-all"
-                aria-label={social.label}
+            {/* Text Content */}
+            <div className="text-center lg:text-left">
+              {/* Status */}
+              <motion.div
+                className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-border bg-secondary/30 backdrop-blur-sm"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
               >
-                <social.icon size={22} />
-              </a>
-            ))}
-          </motion.div>
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+                </span>
+                <span className="text-sm text-muted-foreground">Available for opportunities</span>
+              </motion.div>
+
+              {/* Main heading */}
+              <h1 className="text-display-lg md:text-display-xl font-display text-foreground mb-4">
+                <span className="block overflow-hidden">
+                  <motion.span
+                    className="block"
+                    initial={{ y: "100%" }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    Hi, I'm Venkatesh
+                  </motion.span>
+                </span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    className="block text-gradient-gold"
+                    initial={{ y: "100%" }}
+                    animate={{ y: 0 }}
+                    transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    Frontend Developer
+                  </motion.span>
+                </span>
+              </h1>
+
+              {/* Subtitle */}
+              <motion.p
+                className="text-lg md:text-xl text-muted-foreground max-w-xl mb-8"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+              >
+                Crafting intuitive interfaces with{" "}
+                <span className="text-foreground">clean code</span> and{" "}
+                <span className="text-foreground">pixel-perfect</span> attention to detail.
+              </motion.p>
+
+              {/* CTA */}
+              <motion.div
+                className="flex flex-col sm:flex-row items-center lg:justify-start justify-center gap-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.8 }}
+              >
+                <a
+                  href="#work"
+                  className="group flex items-center gap-2 px-8 py-4 bg-foreground text-background font-medium rounded-full hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                >
+                  View My Work
+                  <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" size={18} />
+                </a>
+                <a
+                  href="mailto:venkateshchop14@gmail.com"
+                  className="flex items-center gap-2 px-8 py-4 border border-border text-foreground font-medium rounded-full hover:border-primary hover:text-primary transition-colors"
+                >
+                  <Mail size={18} />
+                  Get in Touch
+                </a>
+              </motion.div>
+
+              {/* Social links */}
+              <motion.div
+                className="flex items-center lg:justify-start justify-center gap-4 mt-8"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 1 }}
+              >
+                {[
+                  { icon: Github, href: "https://github.com/Budget-dev", label: "GitHub" },
+                  { icon: Linkedin, href: "https://www.linkedin.com/in/venkatesh-choppa-08a632311/", label: "LinkedIn" },
+                  { icon: Mail, href: "mailto:venkateshchop14@gmail.com", label: "Email" },
+                ].map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target={social.href.startsWith("http") ? "_blank" : undefined}
+                    rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="p-3 text-muted-foreground hover:text-primary hover:bg-primary/10 rounded-full transition-all"
+                    aria-label={social.label}
+                  >
+                    <social.icon size={22} />
+                  </a>
+                ))}
+              </motion.div>
+            </div>
+          </div>
         </div>
 
         {/* Scroll indicator */}
