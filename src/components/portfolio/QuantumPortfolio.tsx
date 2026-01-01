@@ -3,6 +3,7 @@ import { motion, useScroll, useTransform, useSpring, useInView } from "framer-mo
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin, ChevronDown } from "lucide-react";
 import iShareProImg from "@/assets/isharepro-screenshot.png";
 import ibommaEduImg from "@/assets/ibommaedu-screenshot.png";
+import budgetDevImg from "@/assets/budgetdev-screenshot.png";
 
 // Mouse follower component
 function CursorGlow() {
@@ -193,6 +194,14 @@ function ExperienceItem({ exp, index }: { exp: typeof experience[0]; index: numb
 
 // Data
 const projects = [
+  {
+    title: "Budget Dev",
+    description: "Web development agency serving Andhra Pradesh businesses. Professional, SEO-optimized websites for restaurants, cafes, and local businesses starting from ₹500. Fast delivery, 100% responsive, free support.",
+    tech: ["React", "TypeScript", "Tailwind CSS", "Firebase", "Vite"],
+    url: "https://budgetdev-59ebf.web.app/",
+    image: budgetDevImg,
+    featured: true,
+  },
   {
     title: "iSharePro",
     description: "High-speed peer-to-peer file sharing platform using WebRTC. Transfer files instantly between devices—no cloud storage, no accounts, complete privacy and security.",
