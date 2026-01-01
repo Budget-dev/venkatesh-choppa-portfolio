@@ -1,73 +1,103 @@
-# Welcome to your Lovable project
+# Venkatesh Choppa - Portfolio
 
-## Project info
+A premium, high-performance portfolio website showcasing my work as a Frontend Developer and founder of Budget Dev web agency.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Overview
 
-## How can I edit this code?
+This portfolio is built to demonstrate my expertise in modern web development, featuring sophisticated animations, responsive design, and a distinctive visual identity that sets it apart from typical developer portfolios.
 
-There are several ways of editing your application.
+## Features
 
-**Use Lovable**
+- **Quantum Design System** - Custom-built design tokens with warm accent colors and premium typography
+- **Smooth Scroll Animations** - Framer Motion powered reveal animations and micro-interactions
+- **Cursor Glow Effect** - Interactive mouse-following ambient lighting
+- **Responsive Layout** - Optimized for all devices from mobile to 4K displays
+- **Skills Marquee** - Infinite scrolling tech stack showcase
+- **Project Showcase** - Interactive project cards with live demo links
+- **Web Agency Section** - Dedicated section for Budget Dev services
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Tech Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Framework:** React 18 with TypeScript
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS with custom design system
+- **Animations:** Framer Motion
+- **UI Components:** Radix UI primitives with shadcn/ui
+- **Icons:** Lucide React
+- **Routing:** React Router DOM
 
-**Use your preferred IDE**
+## Getting Started
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- Node.js 18+ 
+- npm or yarn
 
-Follow these steps:
+### Installation
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+```bash
+# Clone the repository
+git clone https://github.com/venkateshchoppa/portfolio.git
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Navigate to project directory
+cd portfolio
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Install dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The app will be available at `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Build for Production
 
-**Use GitHub Codespaces**
+```bash
+# Create optimized production build
+npm run build
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Preview production build locally
+npm run preview
+```
 
-## What technologies are used for this project?
+## Project Structure
 
-This project is built with:
+```
+src/
+├── assets/          # Images and static assets
+├── components/
+│   ├── portfolio/   # Portfolio-specific components
+│   └── ui/          # Reusable UI components
+├── hooks/           # Custom React hooks
+├── lib/             # Utility functions
+├── pages/           # Route pages
+└── index.css        # Global styles & design tokens
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## Environment Variables
 
-## How can I deploy this project?
+No environment variables required for the base portfolio.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+## Deployment
 
-## Can I connect a custom domain to my Lovable project?
+The project can be deployed to any static hosting provider:
 
-Yes, you can!
+- **Vercel:** `vercel deploy`
+- **Netlify:** Connect repository and deploy
+- **Firebase:** `firebase deploy`
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Contact
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- **Email:** venkateshchoppa@outlook.com
+- **LinkedIn:** [linkedin.com/in/venkateshchoppa](https://linkedin.com/in/venkateshchoppa)
+- **GitHub:** [github.com/venkateshchoppa](https://github.com/venkateshchoppa)
+- **Agency:** [Budget Dev](https://budgetdev-59ebf.web.app/)
+
+## License
+
+MIT License - Feel free to use this as inspiration for your own portfolio.
+
+---
+
+Built with precision by **Venkatesh Choppa**
