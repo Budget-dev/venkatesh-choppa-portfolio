@@ -195,14 +195,6 @@ function ExperienceItem({ exp, index }: { exp: typeof experience[0]; index: numb
 // Data
 const projects = [
   {
-    title: "Budget Dev",
-    description: "Web development agency serving Andhra Pradesh businesses. Professional, SEO-optimized websites for restaurants, cafes, and local businesses starting from ₹500. Fast delivery, 100% responsive, free support.",
-    tech: ["React", "TypeScript", "Tailwind CSS", "Firebase", "Vite"],
-    url: "https://budgetdev-59ebf.web.app/",
-    image: budgetDevImg,
-    featured: true,
-  },
-  {
     title: "iSharePro",
     description: "High-speed peer-to-peer file sharing platform using WebRTC. Transfer files instantly between devices—no cloud storage, no accounts, complete privacy and security.",
     tech: ["JavaScript", "PeerJS", "WebRTC", "Firebase"],
@@ -263,6 +255,9 @@ export function QuantumPortfolio() {
             V<span className="text-primary">.</span>
           </a>
           <div className="flex items-center gap-6">
+            <a href="#agency" className="text-sm font-body text-muted-foreground hover:text-foreground link-premium transition-colors hidden sm:block">
+              Agency
+            </a>
             <a href="#work" className="text-sm font-body text-muted-foreground hover:text-foreground link-premium transition-colors">
               Work
             </a>
@@ -431,6 +426,104 @@ export function QuantumPortfolio() {
           ))}
         </div>
       </div>
+
+      {/* Web Agency Section */}
+      <Section id="agency" className="py-24 md:py-32 px-6 md:px-12 bg-gradient-to-b from-primary/5 to-transparent">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            {/* Content */}
+            <div className="order-2 lg:order-1">
+              <motion.div
+                className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-primary/30 bg-primary/10"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-primary" />
+                </span>
+                <span className="text-sm font-mono text-primary">My Web Agency</span>
+              </motion.div>
+              
+              <h2 className="text-display-md font-display text-foreground mb-6">
+                Budget<span className="text-gradient-gold">Dev</span>
+              </h2>
+              
+              <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
+                I run a web development agency serving businesses across Andhra Pradesh. 
+                We build professional, SEO-optimized websites for restaurants, cafes, 
+                and local businesses — <span className="text-foreground font-medium">starting from just ₹500</span>.
+              </p>
+
+              <div className="grid grid-cols-2 gap-4 mb-8">
+                {[
+                  { label: "Fast Delivery", icon: "⚡" },
+                  { label: "100% Responsive", icon: "📱" },
+                  { label: "SEO Optimized", icon: "🔍" },
+                  { label: "Free Support", icon: "💬" },
+                ].map((item) => (
+                  <div key={item.label} className="flex items-center gap-3 p-4 rounded-xl bg-card border border-border/50">
+                    <span className="text-2xl">{item.icon}</span>
+                    <span className="text-sm font-medium text-foreground">{item.label}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <motion.a
+                  href="https://budgetdev-59ebf.web.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-primary text-primary-foreground font-medium rounded-full hover:glow-primary transition-all"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  Visit Budget Dev
+                  <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" size={18} />
+                </motion.a>
+                <a
+                  href="https://budgetdev-59ebf.web.app/#contact"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-8 py-4 border border-border text-foreground font-medium rounded-full hover:border-primary hover:text-primary transition-colors"
+                >
+                  Get Free Quote
+                </a>
+              </div>
+            </div>
+
+            {/* Image */}
+            <motion.div 
+              className="order-1 lg:order-2 relative"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+            >
+              <div className="relative rounded-2xl overflow-hidden border border-border/50 glow-soft">
+                <img
+                  src={budgetDevImg}
+                  alt="Budget Dev - Web Agency"
+                  className="w-full h-auto"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/60 via-transparent to-transparent" />
+              </div>
+              {/* Floating badge */}
+              <motion.div
+                className="absolute -bottom-4 -left-4 px-6 py-3 bg-card border border-primary/30 rounded-xl shadow-xl"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.3 }}
+              >
+                <p className="text-sm text-muted-foreground">Starting from</p>
+                <p className="text-2xl font-display text-gradient-gold">₹500</p>
+              </motion.div>
+            </motion.div>
+          </div>
+        </div>
+      </Section>
 
       {/* Projects Section */}
       <Section id="work" className="py-24 md:py-32 px-6 md:px-12">
