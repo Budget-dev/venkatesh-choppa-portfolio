@@ -220,43 +220,27 @@ const experience = [
 
 const skills = ["React", "TypeScript", "JavaScript", "Next.js", "Tailwind CSS", "Node.js", "Git", "REST APIs", "Figma"];
 
-// Loading screen component
+// Fast loading screen component
 function LoadingScreen({ onComplete }: { onComplete: () => void }) {
   useEffect(() => {
-    const timer = setTimeout(onComplete, 2000);
+    const timer = setTimeout(onComplete, 800);
     return () => clearTimeout(timer);
   }, [onComplete]);
 
   return (
     <motion.div
       className="fixed inset-0 z-[100] bg-background flex items-center justify-center"
-      initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.3 }}
     >
-      <div className="relative">
-        {/* Animated logo */}
-        <motion.div
-          className="text-5xl md:text-7xl font-display text-foreground"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          V<span className="text-primary">.</span>
-        </motion.div>
-        
-        {/* Loading bar */}
-        <motion.div
-          className="absolute -bottom-8 left-0 right-0 h-[2px] bg-muted overflow-hidden rounded-full"
-        >
-          <motion.div
-            className="h-full bg-primary"
-            initial={{ width: "0%" }}
-            animate={{ width: "100%" }}
-            transition={{ duration: 1.8, ease: "easeInOut" }}
-          />
-        </motion.div>
-      </div>
+      <motion.div
+        className="text-4xl md:text-6xl font-display text-foreground"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.2 }}
+      >
+        V<span className="text-primary">.</span>
+      </motion.div>
     </motion.div>
   );
 }
