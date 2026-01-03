@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
-import { motion, useScroll, useSpring, useInView } from "framer-motion";
-import { ArrowUpRight, Github, Linkedin, Mail, MapPin, ChevronDown } from "lucide-react";
+import { motion, useScroll, useSpring, useInView, AnimatePresence } from "framer-motion";
+import { ArrowUpRight, Github, Linkedin, Mail, MapPin, ChevronDown, Download } from "lucide-react";
 import iShareProImg from "@/assets/isharepro-screenshot.png";
 import budgetDevImg from "@/assets/budgetdev-screenshot.png";
 // Mouse follower component
@@ -220,12 +220,64 @@ const experience = [
 
 const skills = ["React", "TypeScript", "JavaScript", "Next.js", "Tailwind CSS", "Node.js", "Git", "REST APIs", "Figma"];
 
+// Loading screen component
+function LoadingScreen({ onComplete }: { onComplete: () => void }) {
+  useEffect(() => {
+    const timer = setTimeout(onComplete, 2000);
+    return () => clearTimeout(timer);
+  }, [onComplete]);
+
+  return (
+    <motion.div
+      className="fixed inset-0 z-[100] bg-background flex items-center justify-center"
+      initial={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+    >
+      <div className="relative">
+        {/* Animated logo */}
+        <motion.div
+          className="text-5xl md:text-7xl font-display text-foreground"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5 }}
+        >
+          V<span className="text-primary">.</span>
+        </motion.div>
+        
+        {/* Loading bar */}
+        <motion.div
+          className="absolute -bottom-8 left-0 right-0 h-[2px] bg-muted overflow-hidden rounded-full"
+        >
+          <motion.div
+            className="h-full bg-primary"
+            initial={{ width: "0%" }}
+            animate={{ width: "100%" }}
+            transition={{ duration: 1.8, ease: "easeInOut" }}
+          />
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
 export function QuantumPortfolio() {
+  const [isLoading, setIsLoading] = useState(true);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
 
   return (
-    <div className="relative min-h-screen bg-background noise-overlay">
+    <>
+      <AnimatePresence mode="wait">
+        {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
+      </AnimatePresence>
+      
+      <motion.div 
+        className="relative min-h-screen bg-background noise-overlay"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: isLoading ? 0 : 1 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+      >
       <CursorGlow />
       
       {/* Progress bar */}
@@ -377,11 +429,12 @@ export function QuantumPortfolio() {
                   <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" size={18} />
                 </a>
                 <a
-                  href="mailto:venkateshchop14@gmail.com"
-                  className="flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 border border-border text-foreground text-sm sm:text-base font-medium rounded-full hover:border-primary hover:text-primary transition-colors"
+                  href="/resume.pdf"
+                  download="Venkatesh_Choppa_Resume.pdf"
+                  className="flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 border border-primary text-primary text-sm sm:text-base font-medium rounded-full hover:bg-primary hover:text-primary-foreground transition-all duration-300"
                 >
-                  <Mail size={18} />
-                  Get in Touch
+                  <Download size={18} />
+                  Download CV
                 </a>
               </motion.div>
 
@@ -662,6 +715,7 @@ export function QuantumPortfolio() {
           </p>
         </div>
       </footer>
-    </div>
+      </motion.div>
+    </>
   );
 }
