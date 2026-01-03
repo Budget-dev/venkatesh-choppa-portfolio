@@ -1,10 +1,8 @@
 import { useEffect, useState, useRef } from "react";
-import { motion, useScroll, useTransform, useSpring, useInView } from "framer-motion";
+import { motion, useScroll, useSpring, useInView } from "framer-motion";
 import { ArrowUpRight, Github, Linkedin, Mail, MapPin, ChevronDown } from "lucide-react";
 import iShareProImg from "@/assets/isharepro-screenshot.png";
-import ibommaEduImg from "@/assets/ibommaedu-screenshot.png";
 import budgetDevImg from "@/assets/budgetdev-screenshot.png";
-
 // Mouse follower component
 function CursorGlow() {
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -201,13 +199,6 @@ const projects = [
     url: "https://ishare-pro.web.app/",
     image: iShareProImg,
   },
-  {
-    title: "ibommaedu.online",
-    description: "Educational platform for ethical hacking and cybersecurity. Curated learning resources, security-focused job postings, and structured courses for aspiring professionals.",
-    tech: ["JavaScript", "HTML/CSS", "Content Architecture"],
-    url: "https://ibommaedu.online",
-    image: ibommaEduImg,
-  },
 ];
 
 const experience = [
@@ -275,23 +266,23 @@ export function QuantumPortfolio() {
       </motion.nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-6 md:px-12 pt-24">
+      <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 md:px-12 pt-20 md:pt-24">
         {/* Decorative elements */}
         <div className="absolute inset-0 overflow-hidden">
           <motion.div
-            className="absolute top-1/4 left-1/4 w-[600px] h-[600px] rounded-full bg-primary/5 blur-[120px]"
+            className="absolute top-1/4 left-1/4 w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full bg-primary/5 blur-[80px] md:blur-[120px]"
             animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
           />
           <motion.div
-            className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] rounded-full bg-primary/10 blur-[100px]"
+            className="absolute bottom-1/4 right-1/4 w-[200px] md:w-[400px] h-[200px] md:h-[400px] rounded-full bg-primary/10 blur-[60px] md:blur-[100px]"
             animate={{ scale: [1.2, 1, 1.2], rotate: [90, 0, 90] }}
             transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
           />
         </div>
 
         <div className="relative z-10 max-w-6xl mx-auto w-full">
-          <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+          <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
             {/* Profile Photo - Left Side */}
             <motion.div
               className="flex-shrink-0"
@@ -299,7 +290,7 @@ export function QuantumPortfolio() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="relative w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80">
+              <div className="relative w-36 h-36 sm:w-48 sm:h-48 md:w-64 md:h-64 lg:w-72 lg:h-72">
                 {/* Glow effect behind image */}
                 <div className="absolute inset-0 rounded-full bg-primary/20 blur-xl" />
                 {/* Border ring */}
@@ -338,7 +329,7 @@ export function QuantumPortfolio() {
               {/* Name */}
               <div className="overflow-hidden mb-3">
                 <motion.h1
-                  className="text-4xl md:text-5xl lg:text-6xl font-display text-foreground"
+                  className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display text-foreground"
                   initial={{ y: "100%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
@@ -350,7 +341,7 @@ export function QuantumPortfolio() {
               {/* Role */}
               <div className="overflow-hidden mb-6">
                 <motion.p
-                  className="text-xl md:text-2xl lg:text-3xl font-display text-gradient-gold"
+                  className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-display text-gradient-gold"
                   initial={{ y: "100%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
@@ -361,7 +352,7 @@ export function QuantumPortfolio() {
 
               {/* Subtitle */}
               <motion.p
-                className="text-base md:text-lg text-muted-foreground max-w-xl mb-8"
+                className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-xl mb-6 lg:mb-8 mx-auto lg:mx-0"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.6 }}
@@ -373,21 +364,21 @@ export function QuantumPortfolio() {
 
               {/* CTA */}
               <motion.div
-                className="flex flex-col sm:flex-row items-center lg:items-start gap-4 mb-8"
+                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mb-6 lg:mb-8"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
               >
                 <a
                   href="#work"
-                  className="group flex items-center gap-2 px-8 py-4 bg-foreground text-background font-medium rounded-full hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                  className="group flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-foreground text-background text-sm sm:text-base font-medium rounded-full hover:bg-primary hover:text-primary-foreground transition-all duration-300"
                 >
                   View My Work
                   <ArrowUpRight className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" size={18} />
                 </a>
                 <a
                   href="mailto:venkateshchop14@gmail.com"
-                  className="flex items-center gap-2 px-8 py-4 border border-border text-foreground font-medium rounded-full hover:border-primary hover:text-primary transition-colors"
+                  className="flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 border border-border text-foreground text-sm sm:text-base font-medium rounded-full hover:border-primary hover:text-primary transition-colors"
                 >
                   <Mail size={18} />
                   Get in Touch
