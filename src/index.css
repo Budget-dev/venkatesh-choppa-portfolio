@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,42 +7,38 @@
 @layer base {
   :root {
     --background: 0 0% 4%;
-    --foreground: 45 20% 95%;
+    --foreground: 0 0% 98%;
 
-    --card: 0 0% 7%;
-    --card-foreground: 45 20% 95%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 7%;
-    --popover-foreground: 45 20% 95%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 98%;
 
-    --primary: 32 95% 55%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 270 80% 60%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 45 20% 95%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 45 10% 55%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 60%;
 
-    --accent: 32 95% 55%;
-    --accent-foreground: 0 0% 4%;
+    --accent: 270 80% 60%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 32 95% 55%;
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 270 80% 60%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
-    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-display: 'Inter', system-ui, sans-serif;
     --font-body: 'Space Grotesk', system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', monospace;
-
-    /* Premium effects */
-    --glow-primary: 0 0 80px hsl(32 95% 55% / 0.4);
-    --glow-soft: 0 0 120px hsl(32 95% 55% / 0.15);
   }
 }
 
@@ -65,8 +61,8 @@
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    font-weight: 400;
-    line-height: 1.1;
+    font-weight: 700;
+    line-height: 1.2;
   }
 
   ::selection {
@@ -80,21 +76,13 @@
     background-image: linear-gradient(135deg, hsl(45 100% 70%) 0%, hsl(32 95% 55%) 50%, hsl(20 90% 50%) 100%);
   }
 
-  .text-gradient-silver {
+  .text-gradient-purple {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, hsl(0 0% 95%) 0%, hsl(0 0% 70%) 50%, hsl(0 0% 95%) 100%);
+    background-image: linear-gradient(135deg, hsl(280 100% 80%) 0%, hsl(270 80% 60%) 50%, hsl(260 70% 50%) 100%);
   }
 
-  .border-gradient {
-    border-image: linear-gradient(135deg, hsl(32 95% 55% / 0.5), transparent, hsl(32 95% 55% / 0.5)) 1;
-  }
-
-  .glow-primary {
-    box-shadow: var(--glow-primary);
-  }
-
-  .glow-soft {
-    box-shadow: var(--glow-soft);
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-stops));
   }
 
   .noise-overlay {
@@ -106,45 +94,8 @@
     position: absolute;
     inset: 0;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    opacity: 0.03;
+    opacity: 0.02;
     pointer-events: none;
-  }
-
-  .magnetic-hover {
-    transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1);
-  }
-
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  /* Premium link style */
-  .link-premium {
-    @apply relative inline-block;
-  }
-
-  .link-premium::after {
-    content: '';
-    @apply absolute bottom-0 left-0 w-full h-px bg-primary origin-right scale-x-0 transition-transform duration-300;
-  }
-
-  .link-premium:hover::after {
-    @apply origin-left scale-x-100;
-  }
-
-  /* Cursor glow effect */
-  .cursor-glow {
-    position: fixed;
-    width: 400px;
-    height: 400px;
-    background: radial-gradient(circle, hsl(32 95% 55% / 0.08) 0%, transparent 70%);
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    z-index: 0;
-    transition: opacity 0.3s ease;
   }
 }
 
@@ -163,5 +114,5 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(32 95% 55%);
+  background: hsl(270 80% 60%);
 }
