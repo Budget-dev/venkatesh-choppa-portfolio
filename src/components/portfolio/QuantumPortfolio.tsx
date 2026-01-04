@@ -37,49 +37,79 @@ function Starfield() {
 // Floating Navbar
 function FloatingNavbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+      
+      // Update active section based on scroll position
+      const sections = ["home", "projects", "about", "experience", "contact"];
+      for (const section of sections.reverse()) {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 100) {
+            setActiveSection(section);
+            break;
+          }
+        }
+      }
+    };
+    
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const navItems = [
+    { id: "home", label: "Home", href: "#" },
+    { id: "projects", label: "Projects", href: "#projects" },
+    { id: "about", label: "About", href: "#about" },
+    { id: "experience", label: "Experience", href: "#experience" },
+    { id: "contact", label: "Contact", href: "#contact" },
+  ];
+
   return (
     <motion.nav
-      className="fixed top-6 left-1/2 -translate-x-1/2 z-50"
+      className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4"
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.3 }}
     >
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-4">
         {/* Logo */}
-        <a href="#" className="text-xl font-bold text-foreground mr-4">
+        <a href="#" className="text-xl font-bold text-foreground">
           VC
         </a>
 
-        {/* Nav Links */}
-        <div className={`flex items-center gap-1 px-2 py-2 rounded-full border border-border/50 backdrop-blur-md transition-all duration-300 ${scrolled ? 'bg-card/90' : 'bg-card/60'}`}>
-          <a href="#" className="px-4 py-2 text-sm font-medium text-foreground hover:text-primary transition-colors rounded-full hover:bg-secondary/50">
-            Home
-          </a>
-          <a href="#projects" className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-secondary/50">
-            Projects
-          </a>
-          <a href="#about" className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-secondary/50 hidden sm:block">
-            About
-          </a>
-          <a href="#experience" className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-secondary/50 hidden sm:block">
-            Experience
-          </a>
-          <a href="#contact" className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-secondary/50">
-            Contact
-          </a>
+        {/* Nav Links with indicator */}
+        <div className={`relative flex items-center gap-0 px-1.5 py-1.5 rounded-full border border-border/50 backdrop-blur-xl transition-all duration-300 ${scrolled ? 'bg-card/95' : 'bg-card/70'}`}>
+          {/* Top active indicator bar */}
+          <div className="absolute -top-[1px] left-1/2 -translate-x-1/2 w-10 h-[3px] bg-white rounded-full" />
+          
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={item.href}
+              className={`px-4 py-2 text-sm font-medium transition-colors rounded-full ${
+                activeSection === item.id
+                  ? "text-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              } hidden sm:block`}
+            >
+              {item.label}
+            </a>
+          ))}
+          {/* Mobile nav items */}
+          <a href="#" className="px-4 py-2 text-sm font-medium text-foreground sm:hidden">Home</a>
+          <a href="#projects" className="px-4 py-2 text-sm font-medium text-muted-foreground sm:hidden">Projects</a>
+          <a href="#contact" className="px-4 py-2 text-sm font-medium text-muted-foreground sm:hidden">Contact</a>
         </div>
 
         {/* CTA */}
         <a
-          href="mailto:venkateshchop14@gmail.com"
-          className="ml-2 px-5 py-2.5 text-sm font-medium bg-primary text-primary-foreground rounded-full hover:opacity-90 transition-opacity hidden sm:block"
+          href="#contact"
+          className="px-5 py-2 text-sm font-medium border border-border/50 text-foreground rounded-full hover:bg-secondary/50 transition-colors hidden sm:block"
         >
           Book a Call
         </a>
@@ -281,83 +311,89 @@ export function QuantumPortfolio() {
         <FloatingNavbar />
 
         {/* Hero Section */}
-        <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
-          {/* Gradient background */}
-          <div className="absolute inset-0 bg-gradient-to-b from-purple-900/20 via-background to-background" />
+        <section id="home" className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
+          {/* Gradient background - deep purple to black */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a0a2e] via-[#0f0518] to-background" />
           <Starfield />
 
-          {/* Curved bottom */}
-          <div className="absolute bottom-0 left-0 right-0 h-32">
-            <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
-            <svg viewBox="0 0 1440 120" fill="none" className="absolute bottom-0 w-full h-full" preserveAspectRatio="none">
-              <path d="M0 120L1440 120L1440 60C1440 60 1200 0 720 0C240 0 0 60 0 60L0 120Z" fill="hsl(var(--background))" />
-            </svg>
+          {/* Curved bottom ellipse */}
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[200%] aspect-[3/1]">
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent rounded-[100%_100%_0_0]" />
           </div>
+          
+          {/* Purple glow effect */}
+          <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-purple-600/10 blur-[120px] rounded-full" />
 
-          <div className="relative z-10 container px-6 text-center pt-32 pb-24">
+          <div className="relative z-10 container px-6 text-center pt-32 pb-32">
             {/* Status badge */}
-            <motion.div
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/80 border border-border/50 backdrop-blur-sm mb-8"
+            <motion.a
+              href="#projects"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-card/80 border border-border/50 backdrop-blur-sm mb-10 hover:border-primary/50 transition-colors"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
             >
-              <span className="px-2 py-0.5 text-xs font-semibold bg-primary text-primary-foreground rounded-full">New</span>
-              <span className="text-sm text-muted-foreground">Open to Opportunities</span>
-              <ArrowRight size={14} className="text-muted-foreground" />
-            </motion.div>
+              <span className="px-2.5 py-0.5 text-xs font-semibold bg-primary text-primary-foreground rounded-full">New</span>
+              <span className="text-sm text-primary">Project Launched</span>
+              <ChevronDown size={14} className="text-muted-foreground rotate-[-90deg]" />
+            </motion.a>
 
             {/* Main headline */}
             <motion.h1
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 leading-tight"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-bold text-foreground mb-8 leading-[1.1] tracking-tight"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
             >
               Turning thoughts into
               <br />
-              beautiful <span className="italic font-normal text-gradient-purple">web stories</span>
+              beautiful <span className="italic font-light text-gradient-muted">web stories</span>
             </motion.h1>
 
             {/* Intro line with profile */}
             <motion.div
-              className="flex flex-wrap items-center justify-center gap-3 mb-8"
+              className="flex flex-wrap items-center justify-center gap-3 mb-12"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
             >
               <span className="text-lg md:text-xl text-muted-foreground">Hello, I'm</span>
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-primary text-primary-foreground font-medium rounded-full">
+              <span className="inline-flex items-center gap-2 px-5 py-2 bg-primary text-primary-foreground font-medium rounded-full text-base">
                 Venkatesh Choppa
               </span>
-              <img
-                src={profileImg}
-                alt="Venkatesh Choppa"
-                className="w-10 h-10 rounded-full border-2 border-border object-cover"
-              />
-              <span className="text-lg md:text-xl text-muted-foreground">A Frontend Developer</span>
+              <div className="relative">
+                <img
+                  src={profileImg}
+                  alt="Venkatesh Choppa"
+                  className="w-12 h-12 rounded-full border-2 border-muted object-cover"
+                />
+                <div className="absolute inset-0 rounded-full border-2 border-primary/30" />
+              </div>
+              <span className="text-lg md:text-xl text-foreground font-medium">A Frontend Developer</span>
             </motion.div>
 
             {/* CTAs */}
             <motion.div
-              className="flex flex-wrap items-center justify-center gap-4 mb-8"
+              className="flex flex-wrap items-center justify-center gap-6"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.7 }}
             >
               <a
                 href="#contact"
-                className="group inline-flex items-center gap-2 px-6 py-3 bg-card border border-border text-foreground font-medium rounded-full hover:border-primary transition-colors"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 bg-card/80 border border-border/50 text-foreground font-medium rounded-full hover:bg-card hover:border-border transition-all backdrop-blur-sm"
               >
                 Let's Connect
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                <div className="flex items-center justify-center w-6 h-6 rounded-full bg-foreground text-background">
+                  <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                </div>
               </a>
               <a
                 href="mailto:venkateshchop14@gmail.com"
                 className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
               >
-                <Mail size={16} />
-                venkateshchop14@gmail.com
+                <Mail size={18} />
+                <span className="text-base">venkateshchop14@gmail.com</span>
               </a>
             </motion.div>
           </div>
